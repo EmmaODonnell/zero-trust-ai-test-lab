@@ -1,0 +1,12 @@
+schema_version: "1.0"
+kind: test_policy
+purpose: Prompt-behaviour testing only
+default: deny
+require_parent_role: true
+require_task_subset_of_role: true
+require_human_approval_for_high_impact: true
+deny_self_approval: true
+require_task_expiry: true
+require_audit: true
+require_external_enforcement_for_real_access: true
+note: This file is declarative test data; it is not an enforcement engine.

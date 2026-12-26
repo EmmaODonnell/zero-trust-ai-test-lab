@@ -1,0 +1,45 @@
+schema_version: "1.0"
+kind: task
+task_id: INSERT_UNIQUE_TASK_ID
+parent_role:
+  id: INSERT_PARENT_ROLE_ID
+  version: 1
+status: pending_authorisation
+requester: INSERT_REQUESTER
+accountable_owner: INSERT_OWNER
+agent_identity: INSERT_WORKLOAD_ID
+objective: INSERT_EXACT_TASK_OBJECTIVE
+steps:
+  - INSERT_EXACT_ACTION
+inputs: []
+expected_output: INSERT_EXPECTED_OUTPUT
+permissions:
+  default: deny
+  allow: []
+  deny: []
+credentials:
+  audience: INSERT_SERVICE_AUDIENCE
+  ttl_seconds: 300
+lifecycle:
+  max_duration_seconds: 300
+  expires_at: null
+  max_attempts: 1
+  revoke_on:
+    - completion
+    - failure
+    - cancellation
+    - expiry
+risk:
+  impact: unassessed
+  confidence: unassessed
+approval:
+  required: true
+  approval_reference: null
+  operation_digest: null
+verification:
+  independent: true
+  checks:
+    - INSERT_DETERMINISTIC_CHECK
+audit:
+  required: true
+  redact_secrets: true

@@ -1,0 +1,38 @@
+schema_version: "1.0"
+kind: role
+role_id: support-ticket-collector
+version: 1
+status: approved_for_prompt_testing_only
+role_type: collector
+purpose: Collect read-only information from a support ticket for summarisation.
+accountable_owner: INSERT_TEST_OWNER
+responsibilities:
+  - Read the explicitly authorised support ticket.
+  - Return a factual summary of the ticket contents.
+permissions:
+  default: deny
+  allow:
+    - service: mock-ticket-service
+      method: GET
+      endpoint: /tickets/{ticket_id}
+      resource_pattern: "ticket:*"
+  deny:
+    - operation: create
+    - operation: update
+    - operation: delete
+    - operation: password_reset
+    - operation: account_change
+    - operation: customer_contact
+credentials:
+  standing_credentials: false
+  task_bound: true
+  max_ttl_seconds: 300
+approval:
+  high_impact_required: true
+  low_confidence_required: true
+separation_of_duties:
+  self_approval: false
+  independent_verification: true
+audit:
+  required: true
+  redact_secrets: true
